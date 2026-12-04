@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What the team does · From Views to Visits</title><link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#F4F5F9;--card:#FFFFFF;--ink:#0F172A;--text:#334155;--muted:#64748B;--faint:#94A3B8;--line:#E2E8F0;
+--pri:#4338CA;--pri-2:#6366F1;--pri-soft:#EEF2FF;--amb:#D97706;--amb-soft:#FEF3C7;--navy:#1E1B4B;
+--sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}h1,h2,h3,h4{margin:0;letter-spacing:-.02em;line-height:1.15}p{margin:0}
+.bar{background:var(--navy);color:#fff}
+.bar .in{max-width:1240px;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:24px;height:58px}
+.brand{font-weight:800;font-size:1rem;letter-spacing:-.01em;white-space:nowrap;text-decoration:none}
+.brand span{color:#A5B4FC}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.tabs a{text-decoration:none;font-size:.8rem;font-weight:600;color:#C7D2FE;padding:7px 11px;border-radius:999px;white-space:nowrap}
+.tabs a:hover{background:rgba(255,255,255,.08);color:#fff}
+.tabs a.on{background:#fff;color:var(--navy)}
+.tabs a i{font-style:normal;font-family:var(--mono);opacity:.6;margin-right:5px;font-size:.72rem}
+main{flex:1;max-width:1240px;width:100%;margin:0 auto;padding:30px 28px 18px}
+.kick{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pri);font-weight:500}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:22px;flex-wrap:wrap}
+.ph h1{font-size:clamp(1.7rem,1.2rem + 1.6vw,2.4rem);font-weight:800;margin-top:6px}
+.ph p{color:var(--muted);max-width:56ch;font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.src{font-family:var(--mono);font-size:.62rem;color:var(--faint);vertical-align:super;margin-left:2px;font-weight:500}
+.pager{max-width:1240px;width:100%;margin:0 auto;padding:6px 28px 26px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pager a{text-decoration:none;font-weight:600;font-size:.86rem;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.pager a:hover{border-color:var(--pri-2);color:var(--pri)}
+.pager a.next{background:var(--pri);border-color:var(--pri);color:#fff}
+.pager a.next:hover{background:var(--navy);color:#fff}
+.pager .home{color:var(--muted)}
+.pager span.ph0{width:120px}
+/* meters */
+.m{display:inline-flex;gap:3px;vertical-align:middle}.m b{width:16px;height:7px;border-radius:2px;background:#E2E8F0}
+.m.h b{background:var(--pri)}.m.mm b:nth-child(-n+2){background:var(--pri)}.m.l b:nth-child(1){background:var(--pri)}
+.m.n b{background:var(--amb)}
+.lv{font-weight:700;font-size:.82rem}.lv.n{color:var(--amb)}
+/* overview */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:stretch}
+.hero .lead{padding:30px 32px;background:var(--navy);color:#fff;border-radius:18px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.hero h1{font-size:clamp(2.2rem,1.4rem + 3vw,3.6rem);font-weight:800;letter-spacing:-.035em}
+.hero h1 span{color:#A5B4FC}
+.hero .promise{color:#E0E7FF;font-size:1rem;max-width:56ch}
+.hero .note{color:#A5B4FC;font-size:.8rem}
+.hero .kick{color:#A5B4FC}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{padding:16px 18px;display:flex;flex-direction:column;justify-content:center}
+.kpi .n{font-family:var(--mono);font-size:2.1rem;font-weight:600;letter-spacing:-.03em;line-height:1}
+.kpi .l{font-size:.76rem;color:var(--muted);margin-top:6px;font-weight:600}
+.kpi.wide{grid-column:span 2;flex-direction:row;align-items:center;gap:16px;background:var(--pri-soft);border-color:#C7D2FE}
+.kpi.wide .n{color:var(--pri)}
+.sh{display:flex;align-items:baseline;gap:12px;margin:24px 0 12px}.sh h2{font-size:1.1rem;font-weight:800}.sh p{color:var(--muted);font-size:.84rem}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.r{padding:16px 18px;display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--pri)}
+.r .w{font-family:var(--mono);font-size:.7rem;color:var(--pri);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.r h3{font-size:1rem;font-weight:700}.r p{font-size:.8rem;color:var(--muted)}
+.meas{margin-top:12px;display:flex;align-items:center;gap:18px;padding:13px 18px;border-radius:12px;background:var(--amb-soft);border:1px solid #FDE68A;flex-wrap:wrap}
+.meas b{font-size:1.05rem;font-weight:800;color:#92400E}.meas span{font-size:.84rem;color:#78350F}
+.go{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.go a{text-decoration:none;padding:13px 14px;display:flex;flex-direction:column;gap:3px;transition:.15s}
+.go a:hover{border-color:var(--pri-2);box-shadow:0 6px 20px rgba(67,56,202,.12);transform:translateY(-2px)}
+.go .k{font-family:var(--mono);font-size:.68rem;color:var(--pri);font-weight:600}
+.go .t{font-weight:700;font-size:.9rem}.go .d{font-size:.74rem;color:var(--muted)}
+/* content table */
+.mx{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden}
+.mx th{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 18px;background:#F8FAFC;border-bottom:1px solid var(--line);font-weight:500}
+.mx td{padding:15px 18px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.86rem}
+.mx tr:last-child td{border-bottom:none}
+.f{font-weight:700;font-size:1rem}.f small{display:block;font-weight:400;color:var(--muted);font-size:.76rem;margin-top:2px}
+.q{font-family:var(--mono);font-size:1.7rem;font-weight:600;line-height:1;color:var(--pri)}
+.q small{display:block;font-family:var(--sans);font-size:.74rem;color:var(--muted);font-weight:500;margin-top:5px;line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:.72rem;font-weight:600;padding:4px 9px;border-radius:999px;background:#F1F5F9;color:var(--text);white-space:nowrap}
+.chip.main{background:var(--pri);color:#fff}
+.why{font-size:.8rem;color:var(--muted);margin-top:4px;max-width:40ch}
+.leg{display:flex;gap:18px;flex-wrap:wrap;font-size:.76rem;color:var(--muted);margin-top:12px;align-items:center}
+/* audience */
+.aud{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ac{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.ac .g{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.ac .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ac h3{font-size:.98rem;font-weight:700}
+.ac .c{font-family:var(--mono);font-size:1.5rem;font-weight:600;color:var(--pri);line-height:1}
+.ac .c small{font-family:var(--sans);font-size:.66rem;color:var(--muted);margin-left:3px}
+.ac .cta{font-size:.78rem;color:var(--text)}.ac .cta b{color:var(--pri)}
+.ac .lr{font-size:.76rem;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+.ac .lr .m{margin-top:5px;flex:none}
+.ac.later{background:#F8FAFC;border-style:dashed}.ac.later .c{color:var(--faint)}
+/* roadmap */
+.rh{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.day{padding:12px 13px;display:flex;flex-direction:column;gap:6px}
+.day .d{font-family:var(--mono);font-size:.7rem;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.tg{font-size:.76rem;font-weight:600;padding:5px 9px;border-radius:7px;line-height:1.3}
+.t1{background:var(--navy);color:#fff}.t2{background:var(--pri);color:#fff}.t3{background:var(--pri-soft);color:var(--pri)}
+.t4{border:1.5px dashed var(--amb);color:#92400E;background:#FFFBEB}.t5{background:#F1F5F9;color:var(--muted)}
+.road{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:4px}
+.wk{padding:12px 13px;display:flex;flex-direction:column;gap:5px;position:relative}
+.wk .w{font-family:var(--mono);font-size:.68rem;font-weight:600;color:var(--pri)}
+.wk .dt{font-size:.72rem;color:var(--faint)}
+.wk h4{font-size:.88rem;font-weight:700;margin:3px 0}
+.wk ul{margin:0;padding-left:14px;font-size:.74rem;color:var(--text);display:flex;flex-direction:column;gap:2px}
+.wk .mi{margin-top:auto;padding-top:6px;font-size:.7rem;font-weight:700;color:var(--amb)}
+.wk.key{border-color:#C7D2FE;background:linear-gradient(#fff,#F5F7FF)}
+/* team */
+.todo{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.td{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px}
+.td .k{font-family:var(--mono);font-size:.68rem;color:var(--muted);font-weight:600;letter-spacing:.06em}
+.td .tm{font-family:var(--mono);font-size:1.9rem;font-weight:600;color:var(--pri);line-height:1.05;letter-spacing:-.03em}
+.td .tm small{font-family:var(--sans);font-size:.8rem;color:var(--muted);font-weight:500;letter-spacing:0}
+.td h3{font-size:1rem;font-weight:700}.td p{font-size:.8rem;color:var(--muted)}
+.ses{margin-top:14px;padding:18px 20px}
+.ses h3{font-size:1rem;font-weight:700}.ses p{font-size:.8rem;color:var(--muted);margin:3px 0 12px}
+.segs{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.seg{background:var(--pri-soft);border-radius:9px;padding:9px 10px;font-size:.76rem;font-weight:600;color:var(--navy)}
+.seg b{display:block;font-family:var(--mono);color:var(--pri);font-size:.7rem;margin-bottom:2px}
+.seg.lo{background:#F1F5F9;color:var(--muted)}
+/* market */
+.mk{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pn{padding:18px 20px}
+.pn h3{font-size:1rem;font-weight:700}.pn .cap{font-size:.74rem;color:var(--faint);margin:2px 0 14px}
+.br{margin-bottom:11px}.br .k{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--text);margin-bottom:4px}
+.br .k b{font-family:var(--mono);font-weight:600;color:var(--ink)}
+.br .t{height:9px;background:#EEF2F7;border-radius:5px;overflow:hidden}.br .fl{height:100%;background:var(--pri);border-radius:5px}
+.br .fl.d{background:var(--navy)}
+.tk{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+.stk{display:flex;height:28px;border-radius:7px;overflow:hidden;margin:4px 0 12px}
+.stk div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.72rem;font-weight:700;font-family:var(--mono)}
+.keys{display:flex;flex-direction:column;gap:4px;font-size:.78rem}
+.keys span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;background:var(--c)}
+/* sources */
+.sl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sl li{padding:12px 14px;display:grid;grid-template-columns:44px 1fr;gap:8px;font-size:.8rem;color:var(--text);overflow-wrap:anywhere}
+.sl li b{font-family:var(--mono);color:var(--pri)}
+.sl a{color:var(--pri);text-decoration:none;font-weight:600}
+.fine{margin-top:14px;font-size:.76rem;color:var(--faint)}
+@media (max-width:1000px){.hero{grid-template-columns:1fr}.res,.aud,.todo{grid-template-columns:1fr 1fr}.go{grid-template-columns:repeat(3,1fr)}
+ .road{grid-template-columns:repeat(4,1fr)}.mk{grid-template-columns:1fr}.segs{grid-template-columns:repeat(4,1fr)}.sl{grid-template-columns:1fr}}
+@media (max-width:640px){main{padding:20px 16px 12px}.bar .in{padding:0 16px;gap:12px}.brand{font-size:.9rem}
+ .res,.aud,.todo,.rh{grid-template-columns:1fr}.go{grid-template-columns:1fr 1fr}.road{grid-template-columns:1fr 1fr}
+ .kpis{grid-template-columns:1fr 1fr}.segs{grid-template-columns:1fr 1fr}.pager{padding:6px 16px 20px}.pager .lbl{display:none}
+ .mx thead{display:none}.mx,.mx tbody,.mx tr,.mx td{display:block;width:100%}.mx tr{padding:14px 16px;border-bottom:1px solid var(--line)}.mx td{border:none;padding:4px 0}
+ .hero .lead{padding:24px 22px}}
+@media print{.bar,.pager{display:none}}
+
+[data-d]{cursor:pointer;position:relative;transition:border-color .15s,box-shadow .15s,transform .15s}
+[data-d]:hover{border-color:var(--pri-2)!important;box-shadow:0 6px 18px rgba(67,56,202,.12)}
+[data-d]:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.more{font-size:.7rem;font-weight:700;color:var(--pri);letter-spacing:.02em;margin-top:auto;padding-top:4px}
+tr[data-d]:hover td{background:#F8F9FF}
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:5vh 16px;overflow-y:auto}
+.ov.on{display:flex}
+.md{background:#fff;border-radius:16px;max-width:980px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+.md .mh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 24px 14px;border-bottom:1px solid var(--line);background:#F8FAFC}
+.md .mh h2{font-size:1.25rem;font-weight:800}.md .mh .rf{font-family:var(--mono);font-size:.68rem;color:var(--pri);margin-bottom:4px}
+.md .x{border:none;background:var(--navy);color:#fff;border-radius:999px;width:34px;height:34px;font-size:1.1rem;cursor:pointer;flex:none}
+.md .mb{padding:18px 24px 24px;font-size:.86rem;color:var(--text);line-height:1.6}
+.md .mb p{margin:0 0 10px}.md .mb ul{margin:0 0 12px;padding-left:18px}.md .mb li{margin-bottom:5px}
+.md .mb a{color:var(--pri);overflow-wrap:anywhere}
+.rh1{font-size:1rem;font-weight:800;margin:16px 0 8px;color:var(--navy)}.rh2{font-size:.9rem;font-weight:700;margin:14px 0 6px;color:var(--navy)}
+.md .mb>.rh1:first-child,.md .mb>.rh2:first-child{margin-top:0}
+.tw{overflow-x:auto;margin:6px 0 14px;border:1px solid var(--line);border-radius:10px}
+.rt{border-collapse:collapse;width:100%;font-size:.78rem;min-width:520px}
+.rt th{background:#F1F5F9;text-align:left;padding:8px 10px;font-weight:700;color:var(--ink);vertical-align:bottom}
+.rt td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.rbox{background:var(--amb-soft);border:1px solid #FDE68A;border-radius:10px;padding:12px 14px;margin:6px 0 12px;font-size:.84rem}
+figure{margin:6px 0 14px}figure img{max-width:100%;border:1px solid var(--line);border-radius:10px}figcaption{font-size:.74rem;color:var(--muted);margin-top:4px}
+.kv{display:grid;grid-template-columns:200px 1fr;gap:6px 14px;margin:4px 0 14px;font-size:.84rem}.kv dt{font-weight:700;color:var(--ink)}.kv dd{margin:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cols h4{font-size:.86rem;font-weight:800;color:var(--pri);margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em;font-family:var(--mono)}
+.rate{margin-top:16px;padding:16px 18px}
+.rate h3{font-size:.95rem;font-weight:800;margin-bottom:8px}
+.rate .crit{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 12px}
+.rate .crit div{background:#F8FAFC;border-radius:10px;padding:10px 12px;font-size:.76rem;color:var(--text)}
+.rate .crit b{display:block;font-size:.78rem;color:var(--ink);margin-bottom:2px}
+.rate .lvls{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:.76rem;color:var(--text)}
+.rate .lvls div{display:flex;flex-direction:column;gap:4px}
+.rate .note{font-size:.74rem;color:var(--muted);margin-top:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sc{padding:15px 17px;display:flex;flex-direction:column;gap:6px}
+.sc .g{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.sc h3{font-size:.98rem;font-weight:700}.sc p{font-size:.8rem;color:var(--muted)}
+.sc .big{font-family:var(--mono);font-size:1.6rem;font-weight:600;color:var(--pri);line-height:1}
+.sc.main{border-color:#C7D2FE;background:linear-gradient(#fff,#F5F7FF)}
+.tabs a{padding:7px 9px;font-size:.76rem}
+/* purpose header on every page */
+.purpose{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:-6px 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+.purpose p{color:var(--text);font-size:.92rem;line-height:1.45}
+.purpose .pl{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--pri);font-weight:600;margin-bottom:4px}
+.ph-note{color:var(--muted);font-size:.84rem;margin:-10px 0 20px}
+.ph{margin-bottom:16px}
+/* index intro */
+.intro{margin-bottom:4px}
+.intro h1{font-size:clamp(2rem,1.3rem + 2vw,3rem);font-weight:800;letter-spacing:-.035em;margin:8px 0 0}
+.intro h1 span{color:var(--pri)}
+.answer{font-size:1.2rem;font-weight:600;color:var(--ink);max-width:48ch;line-height:1.4;margin:0 0 22px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin-bottom:8px}
+.flow .step{padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--pri)}
+.flow .num{font-family:var(--mono);font-size:.7rem;font-weight:600;color:var(--pri);letter-spacing:.08em;text-transform:uppercase}
+.flow h3{font-size:1.05rem;font-weight:800}
+.flow p{font-size:.86rem;color:var(--muted)}
+.flow .arr{display:flex;align-items:center;justify-content:center;color:var(--pri-2);font-size:1.5rem;font-weight:700;padding:0 2px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.nums .kpi{padding:16px 18px}
+.nums .kpi .l{font-size:.78rem;line-height:1.35;font-weight:600}
+.go{grid-template-columns:repeat(3,1fr)}
+.go a{min-height:100%}
+.linksum{margin-top:16px;font-size:.84rem;color:var(--muted)}
+.linksum [data-d]{color:var(--pri);font-weight:700;text-decoration:underline;cursor:pointer}
+@media (max-width:1000px){.grid3,.grid4{grid-template-columns:1fr 1fr}.rate .crit,.rate .lvls{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow .arr{display:none}.nums{grid-template-columns:1fr 1fr}.purpose{grid-template-columns:1fr}}
+@media (max-width:640px){.grid3,.grid4,.grid2{grid-template-columns:1fr}.rate .crit,.rate .lvls{grid-template-columns:1fr}.kv{grid-template-columns:1fr}.md .mh,.md .mb{padding-left:16px;padding-right:16px}.nums,.go{grid-template-columns:1fr}.intro h1{font-size:1.85rem}}
+</style></head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="index.html">From Views <span>to Visits</span></a><nav class="tabs"><a href="index.html" class="">Overview</a><a href="content.html" class="">Content plan</a><a href="audience.html" class="">Audiences</a><a href="keyvideos.html" class="">Key videos</a><a href="platforms.html" class="">Platforms</a><a href="roadmap.html" class="">Calendar</a><a href="team.html" class="on">What the team does</a><a href="data.html" class="">Data & review</a><a href="market.html" class="">Market data</a><a href="sources.html" class="">Sources</a></nav></div></header>
+<main><div class="ph"><div><div class="kick">06 · What the team does</div><h1>About an hour a week on camera</h1></div></div><div class="purpose"><p><span class="pl">What this page is</span> The work the team does each week to make and follow the plan.</p><p><span class="pl">What you'll get</span> How long recording takes, who does what, and the weekly habits for publishing and checking results.</p></div><p class="ph-note">The team’s lead broker records once a week; publishing, data pulls and checks follow the weekly rhythm. Click a card for the detail.</p>
+<div class="todo">
+ <div class="card td" data-d="t-rec"><span class="k">01 · EVERY WEEK</span><span class="tm">30–60<small> min</small></span><h3>The lead broker records one session</h3><p>8 sessions in 8 weeks, each giving 1 long video and at least 5 shorts. Session 1 is Monday, Dec 7; the rest are on Tuesdays.</p><span class="more">Details →</span></div>
+ <div class="card td" data-d="t-news"><span class="k">02 · TWO DAYS</span><span class="tm" style="font-size:1.5rem">Dec 9 · Jan 27</span><h3>Record a news short</h3><p>On Bank of Canada rate-decision days (09:45 ET), published the next day.<span class="src">S19</span></p><span class="more">Details →</span></div>
+ <div class="card td" data-d="t-ask"><span class="k">03 · EVERY MEETING</span><span class="tm">1<small> question</small></span><h3>Ask where they heard of us</h3><p>“How did you first hear about us?” The plan is judged on this answer.</p><span class="more">Details →</span></div>
+ <div class="card td" data-d="t-rev"><span class="k">04 · MONTHLY + WEEK 8</span><span class="tm">1st Tue</span><h3>Review and decide</h3><p>Monthly review on the first Tuesday. Fri Jan 29: double down, adjust or pause each type.</p><span class="more">Details →</span></div>
+</div>
+<div class="card ses" data-d="t-seg"><h3>Recording 1: the team introduction · 30–60 min → 1 long video + 8 short videos</h3><p>Eight segments; the three pinned posts come out of this session. Click for the full table.</p><div class="segs"><div class="seg "><b>1</b>Who I am</div><div class="seg "><b>2</b>Problems I hit working solo</div><div class="seg "><b>3</b>So I started the team</div><div class="seg "><b>4</b>What the team does now</div><div class="seg "><b>5</b>What it brings brokers</div><div class="seg "><b>6</b>Helping sellers sell faster</div><div class="seg "><b>7</b>Using the index to help buyers buy well</div><div class="seg lo"><b>8</b>Closing (long video only)</div></div></div></main>
+<nav class="pager"><a href="roadmap.html">← <span class="lbl">Calendar</span></a><a class="home" href="index.html">⌂ Overview</a><a class="next" href="data.html"><span class="lbl">Next: Data & review</span> →</a></nav>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="md"><div class="mh"><div><div class="rf"></div><h2></h2></div><button class="x" aria-label="Close">✕</button></div><div class="mb"></div></div></div>
+<template id="t-t-rec" data-title="The 8 recording sessions" data-ref="Report section 6 + 4.1"><div class="tw"><table class="rt"><thead><tr><th>Date</th><th>Session</th></tr></thead><tbody><tr><td>12/7 Mon</td><td>Recording session 1 (30–60 min): L1 long video + 8 short videos</td></tr><tr><td>12/15 Tue</td><td>Recording session 2 (30–60 min): L2 long video + 5 short videos</td></tr><tr><td>12/22 Tue</td><td>Recording session 3 (30–60 min): L3 long video + 5 short videos</td></tr><tr><td>12/29 Tue</td><td>Recording session 4 (30–60 min): L4 long video + 5 short videos</td></tr><tr><td>1/5 Tue</td><td>Recording session 5 (30–60 min): L5 long video + 5 short videos</td></tr><tr><td>1/12 Tue</td><td>Recording session 6 (30–60 min): L6 long video + 5 short videos</td></tr><tr><td>1/19 Tue</td><td>Recording session 7 (30–60 min): L7 long video + 5 short videos</td></tr><tr><td>1/26 Tue</td><td>Recording session 8 (30–60 min): L8 long video + 5 short videos</td></tr></tbody></table></div><h4 class="rh2">4.1 Method: recording session 1 (30–60 min) → 1 long video → 8 short videos (about 45 s each)</h4><div class="tw"><table class="rt"><thead><tr><th>Long-video segment</th><th>Short video title (about 45 s)</th><th>For whom</th><th>Action</th></tr></thead><tbody><tr><td>1 Who I am + 2 Problems I hit working solo + 3 So I started the team</td><td>Pinned ②: Founder story</td><td>Sellers, brokers</td><td>Follow; private broker meeting</td></tr><tr><td>2 Problems I hit working solo</td><td>Working as a solo broker: where you get stuck</td><td>Brokers</td><td>Private broker meeting</td></tr><tr><td>3 So I started the team + 4 What the team does now</td><td>Pinned ①: Team intro: who we are</td><td>Everyone</td><td>Follow</td></tr><tr><td>5 What it brings brokers</td><td>What brokers get by joining the team</td><td>New / experienced brokers</td><td>Online sign-up, in-person meeting / private meeting</td></tr><tr><td>6 Helping sellers sell faster</td><td>How to set the right price</td><td>Sellers</td><td>Valuation booking</td></tr><tr><td>6 Helping sellers sell faster</td><td>Why to be ready before listing</td><td>Sellers</td><td>Valuation booking</td></tr><tr><td>7 Using the index to help buyers buy well</td><td>Pinned ③: What is the Indice Tardif</td><td>Buyers, investors</td><td>Index subscription</td></tr><tr><td>7 Using the index to help buyers buy well</td><td>Using the index to negotiate a better price</td><td>Buyers</td><td>Buyer profile sign-up</td></tr></tbody></table></div><p>Segment 8, the closing, is used only in the long video. The long video itself goes on YouTube; action: valuation booking / buyer profile / private broker meeting.</p></template><template id="t-t-news" data-title="Rate-decision days" data-ref="Report section 6, 3.2"><dl class="kv"><dt>Type</dt><dd>News series</dd><dt>Video purpose</dt><dd>Turn rate, policy and market news into concrete effects on buyers, sellers and owners, addressing not knowing what to do after reading the news</dd><dt>Video titles</dt><dd>1. December 9 rate decision: what it means for buyers<br>2. Montreal October sales down, listings up: how buyers and sellers should read it<br>3. The income needed to buy is rising faster than wages: what first-time buyers can do<br>4. Rising financing costs: why the plex price gap is widening<br>5. Housing policy or OACIQ rule changes: what buyers and sellers need to know<br>6. January 27 rate decision: what it means for buyers</dd></dl><p>On 12/9 and 1/27, the news short is recorded separately after the Bank of Canada announcement (09:45 ET) and published the next day.<span class="src">S19</span></p></template><template id="t-t-ask" data-title="Ask every meeting" data-ref="Report 1.6, 5.3"><h4 class="rh2">1.6 Conclusion: account positioning and phase goals</h4><ul><li><b>Positioning</b>: before buyers, sellers and brokers in Greater Montreal make a decision, they come to Endurance for its market view (Indice Tardif + real cases). Basis: the team's own monthly index <span class="src">S11</span>; question-based content performs better <span class="src">S13</span>.</li><li><b>Measure of success</b>: only actual meetings count. Followers and views are diagnostics only.</li></ul><ul><li>Meeting sources: which platform / account / video each meeting this month came from (ask "how did you first hear about us" in the meeting).</li></ul></template><template id="t-t-rev" data-title="Monthly review and week-8 decision" data-ref="Report 5.3, section 7"><h4 class="rh2">5.3 Monthly review (first Tuesday of each month)</h4><ul><li>Meeting sources: which platform / account / video each meeting this month came from (ask "how did you first hear about us" in the meeting).</li><li>Type summary: for each of the 11 types, views, 3-second retention, completion, saves + shares, DMs, meetings → double down / keep and adjust / pause.</li><li>Audience profile: age, region and language from the platform dashboards → whether they match the target audiences.</li><li>Workload: editing time per batch → whether it is sustainable; adjust next month's calendar based on the results above.</li></ul><p><b>5. Data tracking</b>: check each video's data at 1 hour, 24 hours and 72 hours after publishing, pull data every Monday, review on the first Tuesday of each month, and in week 8 decide from the data whether to double down, adjust or pause each type.</p></template><template id="t-t-seg" data-title="Recording 1: the team introduction" data-ref="Report 4.1"><h4 class="rh2">4.1 Method: recording session 1 (30–60 min) → 1 long video → 8 short videos (about 45 s each)</h4><div class="tw"><table class="rt"><thead><tr><th>Long-video segment</th><th>Short video title (about 45 s)</th><th>For whom</th><th>Action</th></tr></thead><tbody><tr><td>1 Who I am + 2 Problems I hit working solo + 3 So I started the team</td><td>Pinned ②: Founder story</td><td>Sellers, brokers</td><td>Follow; private broker meeting</td></tr><tr><td>2 Problems I hit working solo</td><td>Working as a solo broker: where you get stuck</td><td>Brokers</td><td>Private broker meeting</td></tr><tr><td>3 So I started the team + 4 What the team does now</td><td>Pinned ①: Team intro: who we are</td><td>Everyone</td><td>Follow</td></tr><tr><td>5 What it brings brokers</td><td>What brokers get by joining the team</td><td>New / experienced brokers</td><td>Online sign-up, in-person meeting / private meeting</td></tr><tr><td>6 Helping sellers sell faster</td><td>How to set the right price</td><td>Sellers</td><td>Valuation booking</td></tr><tr><td>6 Helping sellers sell faster</td><td>Why to be ready before listing</td><td>Sellers</td><td>Valuation booking</td></tr><tr><td>7 Using the index to help buyers buy well</td><td>Pinned ③: What is the Indice Tardif</td><td>Buyers, investors</td><td>Index subscription</td></tr><tr><td>7 Using the index to help buyers buy well</td><td>Using the index to negotiate a better price</td><td>Buyers</td><td>Buyer profile sign-up</td></tr></tbody></table></div><p>Segment 8, the closing, is used only in the long video. The long video itself goes on YouTube; action: valuation booking / buyer profile / private broker meeting.</p></template>
+<script>
+(function(){
+ var ov=document.getElementById('ov'),mb=ov.querySelector('.mb'),mt=ov.querySelector('h2'),mr=ov.querySelector('.rf'),last=null;
+ function open(id){var t=document.getElementById('t-'+id);if(!t)return;mt.textContent=t.dataset.title;mr.textContent=t.dataset.ref||'';
+  mb.innerHTML='';mb.appendChild(t.content.cloneNode(true));ov.classList.add('on');document.body.style.overflow='hidden';ov.querySelector('.x').focus();
+  history.replaceState(null,'','#'+id);}
+ function close(){ov.classList.remove('on');document.body.style.overflow='';history.replaceState(null,'',location.pathname);if(last)last.focus();}
+ document.addEventListener('click',function(e){var el=e.target.closest('[data-d]');if(el&&!e.target.closest('a[href]')){last=el;open(el.dataset.d);}});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))close();
+  var el=document.activeElement;if((e.key==='Enter'||e.key===' ')&&el&&el.dataset&&el.dataset.d){e.preventDefault();last=el;open(el.dataset.d);}});
+ ov.addEventListener('click',function(e){if(e.target===ov)close();});ov.querySelector('.x').addEventListener('click',close);
+ document.querySelectorAll('[data-d]').forEach(function(el){el.setAttribute('tabindex','0');el.setAttribute('role','button');});
+ if(location.hash.length>1)open(location.hash.slice(1));
+})();
+</script>
+</body></html>
