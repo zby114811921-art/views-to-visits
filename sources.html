@@ -258,6 +258,27 @@ figure{margin:6px 0 14px}figure img{max-width:100%;border:1px solid var(--line);
 @media (max-width:640px){.clist,.weekbar{grid-template-columns:1fr}}
 .answer+.meas{margin-top:0;margin-bottom:22px}
 .obj+.meas{margin-top:4px;margin-bottom:22px}
+.pri{display:inline-block;font-family:var(--mono);font-size:.6rem;letter-spacing:.05em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:999px;background:#F1F5F9;color:var(--muted);margin-bottom:4px;white-space:nowrap}
+.pri.p1,.pri.p2,.pri.p3,.pri.p4{background:var(--pri);color:#fff}
+.pri.ap{background:#DCFCE7;color:#166534}.pri.lt{background:#F1F5F9;color:var(--faint)}.pri.nw{background:#FEF3C7;color:#92400E}
+.imx tr.sep td{background:#EEF2FF;color:var(--pri);font-weight:700;font-size:.8rem;padding:9px 14px;cursor:default}
+.imx tr.sep:hover td{background:#EEF2FF}
+.imx tr.later2 td{color:var(--muted)}
+.pcards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pcard{padding:16px 18px;display:flex;flex-direction:column;gap:7px}
+.pcard .pn{font-family:var(--mono);font-size:1.7rem;font-weight:700;color:var(--pri);line-height:1}
+.pcard h3{font-size:1rem;font-weight:700}.pcard p{font-size:.8rem;color:var(--muted)}
+.pcard .chips{margin-top:auto;padding-top:4px}
+.pcard .chip{text-decoration:none;font-size:.68rem}.pcard .chip:hover{background:#E0E7FF}
+.later-line{margin:12px 2px 0;font-size:.82rem;color:var(--muted)}
+.rules4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.rules4 .card{padding:13px 15px;display:flex;flex-direction:column;gap:5px}
+.rules4 h3{font-size:.9rem;font-weight:700}.rules4 p{font-size:.76rem;color:var(--muted)}
+.wk .pri{margin:0 0 6px}
+.appr{display:inline-block;font-family:var(--mono);font-size:.58rem;letter-spacing:.05em;text-transform:uppercase;font-weight:700;padding:2px 7px;border-radius:999px;background:#DCFCE7;color:#166534;margin-left:6px;vertical-align:middle}
+@media (max-width:1000px){.pcards,.rules4{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.pcards,.rules4{grid-template-columns:1fr}}
+.f .pri{align-self:flex-start}
 </style></head>
 <body>
 <header class="bar"><div class="in"><a class="brand" href="index.html">From Views <span>to Visits</span></a><nav class="tabs"><a href="index.html" class="">Overview</a><a href="audience.html" class="">Audiences</a><a href="content.html" class="">Content plan</a><a href="keyvideos.html" class="">Key videos</a><a href="platforms.html" class="">Platforms</a><a href="roadmap.html" class="">Calendar</a><a href="team.html" class="">What the team does</a><a href="data.html" class="">Data & review</a><a href="market.html" class="">Market data</a><a href="sources.html" class="on">Sources</a></nav></div></header>
