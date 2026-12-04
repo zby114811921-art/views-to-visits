@@ -210,12 +210,45 @@ figure{margin:6px 0 14px}figure img{max-width:100%;border:1px solid var(--line);
 .linksum [data-d]{color:var(--pri);font-weight:700;text-decoration:underline;cursor:pointer}
 @media (max-width:1000px){.grid3,.grid4{grid-template-columns:1fr 1fr}.rate .crit,.rate .lvls{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow .arr{display:none}.nums{grid-template-columns:1fr 1fr}.purpose{grid-template-columns:1fr}}
 @media (max-width:640px){.grid3,.grid4,.grid2{grid-template-columns:1fr}.rate .crit,.rate .lvls{grid-template-columns:1fr}.kv{grid-template-columns:1fr}.md .mh,.md .mb{padding-left:16px;padding-right:16px}.nums,.go{grid-template-columns:1fr}.intro h1{font-size:1.85rem}}
+.aud-row{display:grid;grid-template-columns:1.1fr 1.4fr;gap:14px;align-items:stretch}
+.finds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.find{padding:18px;display:flex;flex-direction:column;gap:8px}
+.find .big{font-family:var(--mono);font-size:2.2rem;font-weight:600;color:var(--pri);line-height:1;letter-spacing:-.03em}
+.find p{font-size:.84rem;color:var(--text)}
+.obj{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.o{padding:20px 22px;display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--amb);background:linear-gradient(#fff,#FFFBEB)}
+.o .w{font-family:var(--mono);font-size:.7rem;font-weight:600;color:#92400E;letter-spacing:.06em;text-transform:uppercase}
+.o h3{font-size:1.25rem;font-weight:800}.o p{font-size:.86rem;color:var(--text)}
+.res3{grid-template-columns:repeat(3,1fr)}
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.w1{padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.w1 .num{font-family:var(--mono);font-size:.7rem;font-weight:600;color:var(--pri);letter-spacing:.06em;text-transform:uppercase}
+.w1 h3{font-size:1.02rem;font-weight:800}.w1 p{font-size:.82rem;color:var(--text)}
+.w1 .lnk{margin-top:auto;padding-top:6px;display:flex;gap:14px;flex-wrap:wrap;font-size:.76rem;font-weight:700}
+.w1 .lnk a,.w1 .lnk span{color:var(--pri);text-decoration:none;cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{text-decoration:none;padding:13px 15px;display:flex;flex-direction:column;gap:5px}
+.tile:hover{border-color:var(--pri-2);box-shadow:0 6px 18px rgba(67,56,202,.12)}
+.tile .g{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.tile h3{font-size:.95rem;font-weight:700}.tile .nx{font-size:.74rem;color:var(--muted)}
+.tile .tm{display:flex;align-items:center;gap:8px}
+.legend4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lg{padding:13px 15px}.lg b{font-size:.84rem;color:var(--ink)}.lg p{font-size:.76rem;color:var(--muted);margin-top:3px}
+.fine2{color:var(--faint)}
+.imx th{font-size:.62rem;padding:11px 12px}.imx td{font-size:.76rem;padding:13px 12px}
+.imx td .cell{margin-top:4px;color:var(--text);line-height:1.4}
+.imx .f{font-size:.95rem}.imx .gg{font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:0 0 3px}
+.imx tr.later td{background:#F8FAFC;color:var(--muted)}
+.impact{background:#F8FAFF;border:1px solid #C7D2FE;border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.impact .rh2{margin-top:0}.impact .jd{font-size:.76rem;color:var(--muted);margin-bottom:8px}.impact .kv{margin-bottom:6px}
+@media (max-width:1000px){.aud-row,.obj,.work{grid-template-columns:1fr}.finds{grid-template-columns:1fr}.res3{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.legend4{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.tiles,.legend4{grid-template-columns:1fr}.imx td[data-l]::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--pri);margin-bottom:2px}}
 </style></head>
 <body>
-<header class="bar"><div class="in"><a class="brand" href="index.html">From Views <span>to Visits</span></a><nav class="tabs"><a href="index.html" class="">Overview</a><a href="content.html" class="">Content plan</a><a href="audience.html" class="">Audiences</a><a href="keyvideos.html" class="">Key videos</a><a href="platforms.html" class="">Platforms</a><a href="roadmap.html" class="">Calendar</a><a href="team.html" class="on">What the team does</a><a href="data.html" class="">Data & review</a><a href="market.html" class="">Market data</a><a href="sources.html" class="">Sources</a></nav></div></header>
-<main><div class="ph"><div><div class="kick">06 · What the team does</div><h1>About an hour a week on camera</h1></div></div><div class="purpose"><p><span class="pl">What this page is</span> The work the team does each week to make and follow the plan.</p><p><span class="pl">What you'll get</span> How long recording takes, who does what, and the weekly habits for publishing and checking results.</p></div><p class="ph-note">The team’s lead broker records once a week; publishing, data pulls and checks follow the weekly rhythm. Click a card for the detail.</p>
+<header class="bar"><div class="in"><a class="brand" href="index.html">From Views <span>to Visits</span></a><nav class="tabs"><a href="index.html" class="">Overview</a><a href="audience.html" class="">Audiences</a><a href="content.html" class="">Content plan</a><a href="keyvideos.html" class="">Key videos</a><a href="platforms.html" class="">Platforms</a><a href="roadmap.html" class="">Calendar</a><a href="team.html" class="on">What the team does</a><a href="data.html" class="">Data & review</a><a href="market.html" class="">Market data</a><a href="sources.html" class="">Sources</a></nav></div></header>
+<main><div class="ph"><div><div class="kick">06 · What the team does</div><h1>About an hour a week on camera</h1></div></div><div class="purpose"><p><span class="pl">What this page is</span> The work the team does each week to make and follow the plan.</p><p><span class="pl">What you'll get</span> How long recording takes, who does what, and the weekly habits for publishing and checking results.</p></div><p class="ph-note">David records once a week; publishing, data pulls and checks follow the weekly rhythm. Click a card for the detail.</p>
 <div class="todo">
- <div class="card td" data-d="t-rec"><span class="k">01 · EVERY WEEK</span><span class="tm">30–60<small> min</small></span><h3>The lead broker records one session</h3><p>8 sessions in 8 weeks, each giving 1 long video and at least 5 shorts. Session 1 is Monday, Dec 7; the rest are on Tuesdays.</p><span class="more">Details →</span></div>
+ <div class="card td" data-d="t-rec"><span class="k">01 · EVERY WEEK</span><span class="tm">30–60<small> min</small></span><h3>David records one session</h3><p>8 sessions in 8 weeks, each giving 1 long video and at least 5 shorts. Session 1 is Monday, Dec 7; the rest are on Tuesdays.</p><span class="more">Details →</span></div>
  <div class="card td" data-d="t-news"><span class="k">02 · TWO DAYS</span><span class="tm" style="font-size:1.5rem">Dec 9 · Jan 27</span><h3>Record a news short</h3><p>On Bank of Canada rate-decision days (09:45 ET), published the next day.<span class="src">S19</span></p><span class="more">Details →</span></div>
  <div class="card td" data-d="t-ask"><span class="k">03 · EVERY MEETING</span><span class="tm">1<small> question</small></span><h3>Ask where they heard of us</h3><p>“How did you first hear about us?” The plan is judged on this answer.</p><span class="more">Details →</span></div>
  <div class="card td" data-d="t-rev"><span class="k">04 · MONTHLY + WEEK 8</span><span class="tm">1st Tue</span><h3>Review and decide</h3><p>Monthly review on the first Tuesday. Fri Jan 29: double down, adjust or pause each type.</p><span class="more">Details →</span></div>
